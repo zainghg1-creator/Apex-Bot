@@ -24,26 +24,27 @@ Für einen normalen Start: `npm start`.
 
 ## Automatische Prüfungen
 
-- `npm run check` prüft die JavaScript-Syntax, die HTML-/CSS-Assets und führt die Sicherheitstests aus.
-- `npm test` führt die isolierten Tests der Sicherheits-Middleware aus.
-- Der Asset-Check stellt außerdem sicher, dass `index.html` und `dashboard.html` keine Inline-Styles oder Inline-Scripts enthalten, alle extrahierten CSS-Klassen Regeln haben und die Dashboard- sowie interne Dateirouten geschützt bleiben.
+- `npm run check` prüft JavaScript-Syntax, HTML-/CSS-Assets, geschützte Routen und führt alle Tests aus.
+- `npm test` entdeckt Testdateien rekursiv unter `tests/`; neue Unterordner werden automatisch berücksichtigt.
+- Die Tests prüfen unter anderem Sicherheits-Middleware, OAuth-State und Token-Verschlüsselung.
 - `python -m py_compile main.py` prüft die Python-Syntax.
-- GitHub Actions führt beide Prüfungen bei Pushes auf den relevanten Branches und bei Pull Requests aus.
+- GitHub Actions führt die Prüfungen bei Pull Requests und Pushes auf `main` aus.
 
-Die Prüfungen prüfen Syntax, nicht die Live-Funktion mit Discord, MongoDB oder OAuth. Dafür sind zusätzliche Tests in der jeweiligen Hosting-Umgebung nötig.
+Die automatischen Prüfungen ersetzen keine Live-Tests mit Discord, MongoDB, OAuth oder der Hosting-Umgebung.
 
 ## Projektstruktur
 
 - `backend/middleware/`: Request- und Sicherheits-Middleware.
 - `backend/oauth/`: OAuth-State und Verschlüsselung von Sitzungstokens.
-- `bot/`: vorgesehene fachliche Aufteilung des Python-Discord-Bots.
-- `frontend/`: vorgesehene Trennung von Stylesheets und Browser-JavaScript.
-- `tests/`: Regressionstests für Web-Sicherheit und später Bot-Funktionen.
+- `bot/`: vorbereitete Bereiche für die spätere fachliche Aufteilung des Python-Discord-Bots.
+- `frontend/`: vorbereitete Zielstruktur für Stylesheets und Browser-JavaScript; aktive Asset-Pfade bleiben bis zur sicheren Hosting-Umstellung im Projektstamm.
+- `tests/backend/`: nach Backend-Bereichen sortierte Regressionstests.
 - `docs/`: Projekt- und Architektur-Dokumentation.
+- `konfiguration/`: Hinweise zur sicheren Konfiguration, keine echten Geheimnisse.
 
 Die Webserver-Imports nutzen bereits die neuen Backend-Pfade. Die alten Dateien im Stamm bleiben vorerst als kompatible Einstiegspunkte erhalten.
 
-## Dateiübersicht
+## Wichtige Dateien
 
 | Datei | Aufgabe |
 | --- | --- |
@@ -53,16 +54,11 @@ Die Webserver-Imports nutzen bereits die neuen Backend-Pfade. Die alten Dateien 
 | `backend/middleware/security-middleware.js` | Sicherheitsprüfungen für Dashboard-API-Aufrufe |
 | `backend/oauth/session-token.js` | Verschlüsselt OAuth-Tokens für die Cookie-Session |
 | `backend/oauth/oauth-state.js` | Erzeugt und prüft den OAuth-State-Wert |
-| `dashboard.html` | HTML-Grundgerüst des Dashboards |
-| `dashboard.css` | Styles des Dashboards |
-| `dashboard-inline.js` | Sternenhintergrund und Fallback-Funktionen des Dashboards |
-| `dashboard.js` | Dashboard-Logik und API-Kommunikation |
-| `index.html` | Öffentliche Startseite |
-| `startseite.css` | Styles der Startseite |
-| `startseite.js` | Jahreszahl und Sternenhintergrund der Startseite |
-| `style.css` | Bereits vorhandene weitere Styles |
-| `requirements.txt` | Python-Abhängigkeiten |
-| `package.json` | Node.js-Abhängigkeiten und Startbefehle |
+| `dashboard.html`, `dashboard.css`, `dashboard.js` | Server-Dashboard |
+| `index.html`, `startseite.css`, `startseite.js` | Öffentliche Startseite |
+| `scripts/pruefe-assets.js` | Asset-, Import- und Routenprüfungen |
+| `scripts/lauf-tests.js` | Rekursive Erkennung und Ausführung der Tests |
+| `requirements.txt`, `package.json` | Python- und Node.js-Abhängigkeiten |
 | `vercel.json` | Vercel-Builds und Weiterleitungen |
 
 ## Wartung
